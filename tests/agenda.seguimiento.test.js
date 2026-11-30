@@ -25,4 +25,8 @@ test('muestra el plazo activo en la zona de la cita y omite un bloque inexistent
   assert.match(html, /12:00/);
   assert.match(html, /America\/Chihuahua/);
   assert.equal(renderSeguimientoCita(null, 'America/Chihuahua'), '');
+  const cancelada = renderSeguimientoCita({
+    estado: 'cancelada', envios: [{ tipo: 'cancelacion_por_plazo', estado: 'pendiente' }],
+  }, 'America/Chihuahua');
+  assert.match(cancelada, /Aviso de cancelación de WhatsApp<\/dt><dd>En cola/);
 });
