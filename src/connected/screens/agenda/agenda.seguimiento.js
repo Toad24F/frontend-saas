@@ -7,6 +7,7 @@ const politicas = new Map([
 ]);
 const tipos = new Map([
   ['inicial_pendiente', 'Mensaje inicial'], ['inicial_confirmada', 'Mensaje inicial'], ['recordatorio', 'Recordatorio'],
+  ['cancelacion_por_plazo', 'Aviso de cancelación'],
 ]);
 const estados = new Map([
   ['pendiente', 'En cola'], ['en_proceso', 'En proceso'], ['aceptado', 'Aceptado por WhatsApp'],
