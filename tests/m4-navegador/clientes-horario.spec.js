@@ -453,13 +453,14 @@ test('T098/T099: vacío real, historial fallido independiente y alta incierta si
   await expect(pagina.getByRole('main')).toContainText('Sin clientes');
 });
 
-test('T097/T098: profesional no recibe editor de horario ni directorio', async ({
+test('M5-T139: el Profesional recibe editor para su cita propia y carece de directorio', async ({
   page: pagina,
 }) => {
   await prepararEscenario(pagina, 'profesional');
   await pagina.goto('/admin/agenda');
   await pagina.locator('[data-agenda-cita="7"]').click();
-  await expect(pagina.getByLabel('Nueva fecha')).toHaveCount(0);
+  // El permiso de M5 se limita a la cita propia de esta fixture.
+  await expect(pagina.getByLabel('Nueva fecha')).toBeVisible();
   await expect(
     pagina.getByRole('link', { name: 'Clientes', exact: true }),
   ).toHaveCount(0);
