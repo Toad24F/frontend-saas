@@ -198,6 +198,11 @@ test('T119: teclado, foco y notas HTML se mantienen como texto seguro', async ({
   await pagina.getByLabel('Nombre completo').focus();
   await pagina.keyboard.type('Cliente de teclado');
   await pagina.keyboard.press('Tab');
+  // El selector internacional es un paso de teclado antes del número.
+  const pais = pagina.getByRole('combobox', { name: 'País o región' });
+  await expect(pais).toBeFocused();
+  await expect(pais).toHaveValue('MX');
+  await pagina.keyboard.press('Tab');
   await expect(pagina.getByLabel('Teléfono', { exact: true })).toBeFocused();
   await pagina.keyboard.type('6141234567');
   await pagina.keyboard.press('Tab');

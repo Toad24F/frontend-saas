@@ -1,6 +1,6 @@
 # M5-T097 · Seguimiento en el detalle de agenda
 
-El personal con acceso a la cita ve la política de confirmación y la comunicación por WhatsApp en el detalle. El plazo se presenta en la zona de la cita. Los estados En cola, Aceptado, Entregado, Leído, Fallido e Incierto describen el envío. La etiqueta de asistencia sigue procediendo del estado de la cita. La recepción de un acuse puede actualizar el bloque al recuperar el foco sin reemplazar los formularios abiertos. La demo indica que la comunicación está inactiva.
+El personal con acceso a la cita ve la política de confirmación y la comunicación por WhatsApp en el detalle. El plazo se presenta en la zona de la cita. Los estados En cola, Aceptado, Entregado, Leído, Fallido e Incierto describen el envío. La etiqueta de asistencia sigue procediendo del estado de la cita. La recepción de un acuse puede actualizar el bloque al recuperar el foco sin reemplazar los formularios abiertos. La demo indica que la comunicación está inactiva. La agenda conectada muestra «Aviso de cancelación de WhatsApp» con su estado cuando la cita se cancela por falta de confirmación.
 
 | Archivo | Función |
 | --- | --- |

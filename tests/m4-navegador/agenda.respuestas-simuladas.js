@@ -32,7 +32,10 @@ export async function prepararSesion(pagina, rol = 'recepcionista', tema = 'ligh
       datos = { pagina, limite: 50, hayMas: pagina === 1, eventos: [{ id: pagina === 1 ? '9007199254740993' : '9007199254740994', accion: pagina === 1 ? 'alta' : 'cambio_horario', ocurridoEn: '2026-11-11T15:00:00Z', versionResultante: pagina, origenActor: pagina === 1 ? 'portal_publico' : 'personal', actorUsuarioId: pagina === 1 ? null : 1, valoresAntes: null, valoresDespues: { estado: 'confirmada' }, motivo: 'Motivo <seguro>' }] };
     } else if (ruta.endsWith('/cupo')) datos = { limite: 5, activos: 0, disponibles: 5, limiteSucursalesActivas: 5, sucursalesActivas: 0 };
     else if (ruta.endsWith('/oferta')) datos = { cuentaActiva: true, sucursales: rol === 'profesional' ? [{ id: 1, nombre: 'Sucursal histórica', atencionActiva: true, sucursalActiva: true }] : [] };
-    else if (['/servicios', '/sucursales', '/profesionales', '/recepcionistas', '/bloqueos'].includes(ruta) || ruta.endsWith('/horario') || ruta.endsWith('/servicios')) datos = [];
+    // Disponibilidad conectada requiere el contrato paginado incluso si no hay bloqueos.
+    else if (ruta === '/bloqueos') datos = { bloqueos: [], pagina: Number(url.searchParams.get('pagina') || 1),
+      limite: Number(url.searchParams.get('limite') || 25), total: 0 };
+    else if (['/servicios', '/sucursales', '/profesionales', '/recepcionistas'].includes(ruta) || ruta.endsWith('/horario') || ruta.endsWith('/servicios')) datos = [];
     else { await rutaInterceptada.fulfill({ status: 404, json: { message: 'Ruta no preparada' } }); return; }
     await rutaInterceptada.fulfill({ json: datos });
   });
