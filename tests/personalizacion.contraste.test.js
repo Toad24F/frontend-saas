@@ -7,7 +7,9 @@ test('conserva el acento elegido y adapta el tono de controles y enlaces a cada 
     const tonos = tonosAcentoPortal(acento);
     assert.equal(tonos.relleno, acento.toLowerCase());
     assert.ok(contrastePortal(tonos.relleno, tonos.sobreRelleno) >= 4.5);
-    for (const fondo of ['#ffffff', '#f4f5f6', '#eef0f2']) assert.ok(contrastePortal(tonos.claro, fondo) >= 4.5);
+    for (const fondo of ['#ffffff', '#f4f5f6', '#eef0f2', '#f2ece5', '#e7e0d8', '#faf7f2', '#ebe4dc']) {
+      assert.ok(contrastePortal(tonos.claro, fondo) >= 4.5);
+    }
     for (const fondo of ['#15161a', '#202127', '#2b2c33']) assert.ok(contrastePortal(tonos.oscuro, fondo) >= 4.5);
   }
   assert.equal(tonosAcentoPortal('#2164d880'), null);
