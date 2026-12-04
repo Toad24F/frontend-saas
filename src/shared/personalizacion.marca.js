@@ -1,9 +1,8 @@
 export const acentoPredeterminadoPortal = '#2164d8';
 export const rutaBaseMarca = '/negocio/personalizacion';
 
-// Superficies de tema.estilos.css. Se conserva el contraste con las tres
-// superficies que pueden servir de fondo a un enlace o indicador de foco.
-const superficiesClaras = ['#ffffff', '#f4f5f6', '#eef0f2'];
+// Superficies claras y oscuras de tema.estilos.css para enlaces e indicadores de foco.
+const superficiesClaras = ['#ffffff', '#f4f5f6', '#eef0f2', '#f2ece5', '#e7e0d8', '#faf7f2', '#ebe4dc'];
 const superficiesOscuras = ['#15161a', '#202127', '#2b2c33'];
 const negro = '#000000';
 const blanco = '#ffffff';
